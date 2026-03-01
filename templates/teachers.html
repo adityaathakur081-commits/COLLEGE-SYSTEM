@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Teachers - Smart College Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      background-color: #121212;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      overflow-x: hidden;
+    }
+    header, footer {
+      background-color: #1f1f1f;
+      padding: 1rem 2rem;
+    }
+    nav a {
+      color: #fff;
+      margin: 0 1rem;
+      text-decoration: none;
+    }
+    nav a:hover {
+      color: #ffc107;
+    }
+    .teacher-section {
+      max-width: 900px;
+      margin: auto;
+      padding: 2rem;
+      position: relative;
+    }
+    .search-bar {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .search-bar input {
+      padding: 0.5rem 1rem;
+      border-radius: 5px;
+      border: none;
+      width: 60%;
+      font-size: 1rem;
+    }
+    .teacher-card {
+      background-color: #1f1f1f;
+      padding: 1rem;
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 0 10px rgba(255, 193, 7, 0.1);
+      transition: transform 0.3s;
+      position: relative;
+    }
+    .teacher-card:hover {
+      transform: scale(1.02);
+    }
+    .teacher-card h3 {
+      color: #ffc107;
+      margin-bottom: 0.5rem;
+    }
+    .teacher-card p {
+      margin: 0.25rem 0;
+    }
+    .view-profile {
+      margin-top: 1rem;
+      background: #ffc107;
+      color: #121212;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .view-profile:hover {
+      background: #e0a800;
+    }
+    .emoji-float {
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      font-size: 2rem;
+      animation: float 2s infinite ease-in-out;
+    }
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+    .floating-book {
+      display: none;
+      position: absolute;
+      top: -50px;
+      right: 20px;
+      font-size: 2rem;
+      animation: rise 1s ease-out forwards;
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(-20px); }
+    }
+    .particle {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      animation: floatParticle 10s infinite linear;
+      z-index: 0;
+    }
+    @keyframes floatParticle {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-100vh); opacity: 0; }
+    }
+    /* Modal Styling */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 10;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.85);
+    }
+    .modal-content {
+      background-color: #1f1f1f;
+      margin: 10% auto;
+      padding: 2rem;
+      border: 1px solid #888;
+      width: 90%;
+      max-width: 600px;
+      border-radius: 10px;
+      position: relative;
+    }
+    .close {
+      color: #fff;
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      font-size: 30px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .close:hover {
+      color: #ffc107;
+    }
+    .modal-content h3 {
+      color: #ffc107;
+    }
+    .modal-content p {
+      margin: 0.5rem 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"><a href="index.html">🎓 Smart College Assistant</a></div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="chat.html">Assistant</a>
+      <a href="report.html">Report</a>
+      <a href="timetable.html">Timetable</a>
+      <a href="teachers.html">Teachers</a>
+      <a href="clubs.html">Clubs</a>
+    </nav>
+  </header>
+
+  <section class="teacher-section">
+    <h2 style="text-align:center; color:#ffc107;">👩‍🏫 Faculty Directory</h2>
+
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search by name or subject..." onkeyup="filterTeachers()">
+    </div>
+
+    <!-- Kirti Ma'am -->
+    <div class="teacher-card">
+      <div class="emoji-float">📚</div>
+      <div class="floating-book">📖</div>
+      <h3>Dr. Kirti Sharma</h3>
+      <p><strong>Subject:</strong> Advanced Machine Learning (AML)</p>
+      <p><strong>Phone:</strong> 99XXXXXX90</p>
+      <p><strong>Email:</strong> e.kirti09@cumail.in</p>
+      <p><strong>Faculty Room:</strong> 404, D2 Block, 2nd Cabin</p>
+      <button class="view-profile" onclick="openModal('kirti')">View Profile</button>
+    </div>
+
+    <!-- Rajesh Sir -->
+    <div class="teacher-card">
+      <div class="emoji-float">📚</div>
+      <div class="floating-book">📖</div>
+      <h3>Rajesh Verma</h3>
+      <p><strong>Subject:</strong> Data Structures & Algorithms</p>
+      <p><strong>Phone:</strong> 98XXXXXX88</p>
+      <p><strong>Email:</strong> rajesh.ds@cumail.in</p>
+      <p><strong>Faculty Room:</strong> 302, D1 Block, 1st Cabin</p>
+      <button class="view-profile" onclick="openModal('rajesh')">View Profile</button>
+    </div>
+
+    <!-- Ruksana Ma'am -->
+    <div class="teacher-card">
+      <div class="emoji-float">📚</div>
+      <div class="floating-book">📖</div>
+      <h3>Dr. Ruksana</h3>
+      <p><strong>Subject:</strong> Computer Vision & Deep Learning</p>
+      <p><strong>Phone:</strong> 96XXXXXX66</p>
+      <p><strong>Email:</strong> ruksana.cv@cumail.in</p>
+      <p><strong>Faculty Room:</strong> 105, D4 Block, Ground Floor</p>
+      <button class="view-profile" onclick="openModal('ruksana')">View Profile</button>
+    </div>
+  </section>
+
+  <!-- Modal Templates -->
+  <div id="profileModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <footer style="text-align: center; color: #ccc;">
+    &copy; 2025 Smart College Assistant – Built by <strong>Aditya Thakur</strong> & <strong>Ankush</strong>.
+  </footer>
+
+  <script>
+    const profiles = {
+      kirti: `
+        <h3>Dr. Kirti Sharma</h3>
+        <p><strong>Subject:</strong> Advanced Machine Learning</p>
+        <p><strong>Qualifications:</strong> Ph.D. in AI from IIT Delhi, M.Tech in CSE</p>
+        <p><strong>Experience:</strong> 12+ years in research & teaching</p>
+        <p><strong>Patents:</strong> 4 AI patents including “Intelligent Disease Prediction using Deep Neural Nets”</p>
+        <p><strong>Achievements:</strong> IEEE Senior Member, Published 30+ research papers</p>
+        <p><strong>Timetable:</strong><br> Mon-Wed-Fri: 10AM - 12PM (AML Lab)<br> Tue-Thu: 2PM - 4PM (Theory)</p>
+      `,
+      rajesh: `
+        <h3>Rajesh Verma</h3>
+        <p><strong>Subject:</strong> Data Structures & Algorithms</p>
+        <p><strong>Qualifications:</strong> M.Tech in CS, B.Tech in IT</p>
+        <p><strong>Experience:</strong> 9 years in competitive programming and systems</p>
+        <p><strong>Timetable:</strong><br> Mon-Fri: 11AM - 1PM</p>
+      `,
+      ruksana: `
+        <h3>Dr. Ruksana</h3>
+        <p><strong>Subject:</strong> Computer Vision & Deep Learning</p>
+        <p><strong>Qualifications:</strong> Ph.D. in CV & AI, M.Tech in Embedded Systems</p>
+        <p><strong>Experience:</strong> 11 years in teaching and research in neural networks</p>
+        <p><strong>Patents:</strong> 2 patents in smart surveillance & image-based disease prediction</p>
+        <p><strong>Achievements:</strong> Reviewer at Elsevier, Awarded “Best Faculty Researcher 2024”</p>
+        <p><strong>Timetable:</strong><br> Tue-Thu: 11AM - 1PM<br> Sat: Project Mentorship 2PM - 4PM</p>
+      `
+    };
+
+    function openModal(teacher) {
+      document.getElementById('modalContent').innerHTML = profiles[teacher];
+      document.getElementById('profileModal').style.display = "block";
+    }
+
+    function closeModal() {
+      document.getElementById('profileModal').style.display = "none";
+    }
+
+    function filterTeachers() {
+      const input = document.getElementById('searchInput').value.toLowerCase();
+      const cards = document.querySelectorAll('.teacher-card');
+      cards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        card.style.display = text.includes(input) ? 'block' : 'none';
+      });
+    }
+
+    for (let i = 0; i < 20; i++) {
+      const particle = document.createElement('div');
+      particle.classList.add('particle');
+      const size = Math.random() * 8 + 2;
+      particle.style.width = `${size}px`;
+      particle.style.height = `${size}px`;
+      particle.style.left = `${Math.random() * 100}%`;
+      particle.style.top = `${Math.random() * 100}%`;
+      particle.style.animationDuration = `${Math.random() * 5 + 5}s`;
+      document.body.appendChild(particle);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Timetable</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #121212;
+      color: #ffffff;
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #1F1F1F;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header .logo {
+      font-weight: bold;
+      font-size: 1.2rem;
+      color: #ffc107;
+    }
+    nav a {
+      margin-left: 1rem;
+      text-decoration: none;
+      color: white;
+    }
+    .container {
+      padding: 2rem;
+    }
+    h1 {
+      color: #ffc107;
+      margin-bottom: 1rem;
+    }
+    .day-tabs {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+    .day-tab {
+      background-color: #2a2a2a;
+      margin: 0 0.5rem;
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      color: #fff;
+      transition: background-color 0.3s;
+    }
+    .day-tab:hover, .day-tab.active {
+      background-color: #ffc107;
+      color: #121212;
+    }
+    .timetable {
+      background-color: #1a1a1a;
+      border-radius: 10px;
+      padding: 1rem;
+    }
+    .class-slot {
+      margin-bottom: 1rem;
+      padding: 1rem;
+      background-color: #2a2a2a;
+      border-left: 5px solid #2979FF;
+      border-radius: 8px;
+    }
+    .active {
+      background-color: #2979FF;
+      border-left: 5px solid #ffc107;
+    }
+    .class-slot h3 {
+      margin: 0 0 0.5rem;
+    }
+    .class-slot span {
+      font-size: 0.9rem;
+      color: #ccc;
+    }
+    .rest-day {
+      text-align: center;
+      font-size: 1.5rem;
+      padding: 2rem;
+    }
+    .emoji {
+      font-size: 3rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">📅 Timetable</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="chat.html">Assistant</a>
+      <a href="report.html">Report</a>
+      <a href="teachers.html">Teachers</a>
+      <a href="clubs.html">Clubs</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h1>Weekly Timetable</h1>
+    <div class="day-tabs" id="dayTabs"></div>
+    <div class="timetable" id="timetable"></div>
+  </div>
+
+  <script>
+    const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
+    const schedules = {
+      "Monday": [
+        { time: "09:00 - 10:00", subject: "Data Structures", start: "09:00", end: "10:00" },
+        { time: "10:15 - 11:15", subject: "AI & ML", start: "10:15", end: "11:15" },
+        { time: "11:30 - 12:30", subject: "Operating Systems", start: "11:30", end: "12:30" },
+        { time: "13:30 - 14:30", subject: "Python Lab", start: "13:30", end: "14:30" },
+        { time: "14:45 - 15:45", subject: "Web Development", start: "14:45", end: "15:45" },
+        { time: "16:00 - 17:00", subject: "AI Project Discussion", start: "16:00", end: "17:00" }
+      ],
+      "Tuesday": [
+        { time: "09:00 - 10:00", subject: "DBMS", start: "09:00", end: "10:00" },
+        { time: "10:15 - 11:15", subject: "AI & ML", start: "10:15", end: "11:15" },
+        { time: "13:30 - 14:30", subject: "DS Lab", start: "13:30", end: "14:30" }
+      ],
+      "Wednesday": [
+        { time: "09:00 - 10:00", subject: "Python", start: "09:00", end: "10:00" },
+        { time: "10:15 - 11:15", subject: "DBMS", start: "10:15", end: "11:15" },
+        { time: "12:30 - 13:20", subject: "ML Seminar", start: "12:30", end: "13:20" },
+        { time: "13:30 - 14:30", subject: "AI Lab", start: "13:30", end: "14:30" },
+        { time: "15:00 - 16:30", subject: "Project Mentoring", start: "15:00", end: "16:30" }
+      ],
+
+      "Thursday": [
+        { time: "09:00 - 10:00", subject: "Data Structures", start: "09:00", end: "10:00" },
+        { time: "10:15 - 11:15", subject: "AI & ML", start: "10:15", end: "11:15" },
+        { time: "11:30 - 12:30", subject: "Web Lab", start: "11:30", end: "12:30" }
+      ],
+      "Friday": [
+        { time: "09:00 - 10:00", subject: "Mini Project", start: "09:00", end: "10:00" },
+        { time: "11:30 - 12:30", subject: "Seminar", start: "11:30", end: "12:30" },
+        { time: "13:30 - 14:30", subject: "Python Lab", start: "13:30", end: "14:30" }
+      ],
+      "Saturday": "rest",
+      "Sunday": "rest"
+    };
+
+    const timetable = document.getElementById('timetable');
+    const dayTabs = document.getElementById('dayTabs');
+
+    function formatTime(str) {
+      const [h, m] = str.split(":").map(Number);
+      return h * 60 + m;
+    }
+
+    function updateActiveClass(day) {
+      const now = new Date();
+      const currentTime = now.getHours() * 60 + now.getMinutes();
+      document.querySelectorAll('.class-slot').forEach(slot => {
+        const start = formatTime(slot.getAttribute('data-start'));
+        const end = formatTime(slot.getAttribute('data-end'));
+        if (currentTime >= start && currentTime <= end && days[now.getDay() - 1] === day) {
+          slot.classList.add('active');
+        } else {
+          slot.classList.remove('active');
+        }
+      });
+    }
+
+    function loadTimetable(day) {
+      timetable.innerHTML = '';
+      if (schedules[day] === 'rest') {
+        timetable.innerHTML = `
+          <div class="rest-day">
+            <div class="emoji">😌📚☕</div>
+            <p>It's ${day}! Time to relax and recharge.</p>
+            <p><em>"Rest is not idleness... it's preparation."</em></p>
+          </div>
+        `;
+      } else {
+        schedules[day].forEach(cls => {
+          timetable.innerHTML += `
+            <div class="class-slot" data-start="${cls.start}" data-end="${cls.end}">
+              <h3>${cls.time}</h3>
+              <span>${cls.subject}</span>
+            </div>
+          `;
+        });
+        updateActiveClass(day);
+      }
+    }
+
+    days.forEach(day => {
+      const tab = document.createElement('div');
+      tab.classList.add('day-tab');
+      tab.textContent = day;
+      tab.onclick = () => {
+        document.querySelectorAll('.day-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        loadTimetable(day);
+      }
+      dayTabs.appendChild(tab);
+    });
+
+    const today = new Date().getDay();
+    const todayName = days[today === 0 ? 6 : today - 1];
+    document.querySelectorAll('.day-tab').forEach(tab => {
+      if (tab.textContent === todayName) tab.classList.add('active');
+    });
+    loadTimetable(todayName);
+    setInterval(() => updateActiveClass(todayName), 60000);
+  </script>
+</body>
+</html>

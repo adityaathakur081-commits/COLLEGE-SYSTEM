@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.pyc
+faiss_index/
+new_uploads/
+data/
+.env

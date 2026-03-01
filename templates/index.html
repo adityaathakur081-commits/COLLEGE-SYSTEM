@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart College Assistant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #121212;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+    header {
+      background-color: #1F1F1F;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header .logo {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #ffc107;
+    }
+    nav a {
+      color: #ffffff;
+      margin-left: 1.5rem;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav a:hover {
+      color: #FFC107;
+    }
+    .hero {
+      padding: 4rem 2rem;
+      text-align: center;
+      background-color: #1A1A1A;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    .hero h1 span {
+      color: #ffc107;
+      text-shadow: 0 0 10px #ffc107;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: #b0b0b0;
+
+    }
+    .buttons {
+      margin-top: 2rem;
+    }
+    .buttons a {
+      display: inline-block;
+      margin: 0.5rem;
+      padding: 0.8rem 1.5rem;
+      background-color: #2979FF;
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 0 10px #2979FF;
+      position: relative;
+      z-index: 2;
+    }
+    .buttons a:hover {
+      background-color: #FFC107;
+      color: black;
+      box-shadow: 0 0 10px #FFC107;
+    }
+    .features {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 2rem;
+    }
+    .feature-card {
+      background-color: #1f1f1f;
+      margin: 1rem;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(255, 193, 7, 0.1);
+      width: 280px;
+      transition: transform 0.3s;
+    }
+    .feature-card:hover {
+      transform: translateY(-5px);
+    }
+    .feature-card h3 {
+      color: #ffc107;
+    }
+    footer {
+      background-color: #1F1F1F;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+      color: #b0b0b0;
+    }
+    
+  .web-left, .web-right {
+  position: fixed;
+  top: 0;
+  width: 50%;
+  height: 100vh;
+  z-index: 9998;
+  background: radial-gradient(ellipse at center, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0.1) 100%);
+  transform: scaleX(0);
+  transition: transform 0.5s ease-in-out;
+  pointer-events: none;
+  backdrop-filter: blur(2px);
+}
+.web-left {
+  left: 0;
+  transform-origin: left;
+}
+.web-right {
+  right: 0;
+  transform-origin: right;
+}
+.web-animate {
+  animation: webSplit 0.8s forwards ease-in-out;
+}
+@keyframes webSplit {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">🎓 Smart College Assistant</div>
+    <nav>
+      <a href="chat.html">Assistant</a>
+      <a href="report.html">Report</a>
+      <a href="timetable.html">Timetable</a>
+      <a href="teachers.html">Teachers</a>
+      <a href="clubs.html">Clubs</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1>Welcome to <span>Smart College Assistant</span></h1>
+    <p>Your all-in-one student-friendly solution for college updates, chat assistance, and info access.</p>
+
+    <div class="buttons">
+      <a href="chat.html">💬 Ask Assistant</a>
+      <a href="report.html">📄 Submit Report</a>
+      <a href="timetable.html">📅 View Timetable</a>
+    </div>
+  </div>
+
+  <section class="features">
+    <div class="feature-card">
+      <h3>🔍 Search Everything</h3>
+      <p>Find mess status, class timings, club schedules, and more—all in one place.</p>
+    </div>
+    <div class="feature-card">
+      <h3>🤝 Collaborative</h3>
+      <p>Students report updates in real-time so others stay informed automatically.</p>
+    </div>
+    <div class="feature-card">
+      <h3>💡 AI Assistant</h3>
+      <p>Chatbot answers your college-related questions 24x7 (powered by GPT).</p>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 Smart College Assistant – Built by <strong>Aditya Thakur</strong> & <strong>Ankush Maurya</strong>.
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.buttons a');
+    buttons.forEach(button => {
+      button.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = this.getAttribute('href');
+
+        const leftWeb = document.createElement('div');
+        leftWeb.classList.add('web-left', 'web-animate');
+
+        const rightWeb = document.createElement('div');
+        rightWeb.classList.add('web-right', 'web-animate');
+
+        document.body.appendChild(leftWeb);
+        document.body.appendChild(rightWeb);
+
+        setTimeout(() => {
+          window.location.href = target;
+        }, 850);
+      });
+    });
+  </script>
+</body>
+</html>

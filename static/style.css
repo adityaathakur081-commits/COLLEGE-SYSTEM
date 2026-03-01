@@ -1,0 +1,140 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #e9ecef;
+    margin: 0;
+    padding: 0;
+    color: #343a40;
+}
+
+.container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+    text-align: center;
+    color: #007bff;
+    margin-bottom: 25px;
+    font-weight: 300;
+    font-size: 2.2rem;
+}
+
+/*
+ * Form Styles
+ * ---
+ * The input and button are styled for a cleaner, more modern look.
+ */
+form {
+    display: flex;
+    gap: 10px;
+}
+
+#query {
+    flex: 1;
+    padding: 12px 15px;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+#query:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+button {
+    padding: 12px 20px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+button:hover {
+    background: #0056b3;
+    transform: translateY(-2px);
+}
+
+/*
+ * Chat Container & QA Blocks
+ * ---
+ * This section is crucial for the "Read More" feature.
+ * The `overflow: hidden` and `max-height` limit the text.
+ * The `::after` pseudo-element creates a fade effect.
+ */
+#chatContainer {
+    margin-top: 30px;
+}
+
+.qa-block {
+    background: #f8f9fa;
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    border: 1px solid #e9ecef;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.question {
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 8px;
+}
+
+.answer {
+    color: #6c757d;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    position: relative;
+    max-height: 4.8em; /* Roughly 3 lines of text (1.6em * 3) */
+    overflow: hidden;
+    transition: max-height 0.5s ease-in-out;
+}
+
+.answer.expanded {
+    max-height: none; /* Expand to full height */
+}
+
+/*
+ * This pseudo-element creates a gradient fade-out effect on the last lines.
+ * It is removed when the answer is expanded.
+ */
+.answer::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3em; /* Height of the gradient fade */
+    background: linear-gradient(to bottom, transparent, #f8f9fa);
+    pointer-events: none;
+}
+
+.answer.expanded::after {
+    display: none;
+}
+
+.read-more {
+    display: block;
+    margin-top: 8px;
+    color: #007bff;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 0.9em;
+    transition: color 0.3s;
+}
+
+.read-more:hover {
+    color: #0056b3;
+}

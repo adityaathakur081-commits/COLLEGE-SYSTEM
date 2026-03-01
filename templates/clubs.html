@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clubs - Smart College Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      background-color: #121212;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      overflow-x: hidden;
+    }
+    header, footer {
+      background-color: #1f1f1f;
+      padding: 1rem 2rem;
+    }
+    nav a {
+      color: #fff;
+      margin: 0 1rem;
+      text-decoration: none;
+    }
+    nav a:hover {
+      color: #ffc107;
+    }
+    .club-section {
+      max-width: 900px;
+      margin: auto;
+      padding: 2rem;
+      position: relative;
+    }
+    .club-card {
+      background-color: #1f1f1f;
+      padding: 1rem;
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 0 10px rgba(255, 193, 7, 0.15);
+      transition: transform 0.3s;
+      position: relative;
+    }
+    .club-card:hover {
+      transform: scale(1.02);
+    }
+    .club-card h3 {
+      color: #ffc107;
+      margin-bottom: 0.5rem;
+    }
+    .club-card p {
+      margin: 0.25rem 0;
+    }
+    .emoji-float {
+      position: absolute;
+      top: -15px;
+      left: -15px;
+      font-size: 2rem;
+      animation: float 2s infinite ease-in-out;
+    }
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+    .particle {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      animation: floatParticle 10s infinite linear;
+      z-index: 0;
+    }
+    @keyframes floatParticle {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-100vh); opacity: 0; }
+    }
+    .updates-section {
+      margin-top: 3rem;
+      padding: 2rem;
+      background-color: #181818;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(255, 193, 7, 0.1);
+    }
+    .updates-section h3 {
+      color: #ffc107;
+      margin-bottom: 1rem;
+    }
+    .updates-section ul li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #333;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"><a href="index.html">🎓 Smart College Assistant</a></div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="chat.html">Assistant</a>
+      <a href="report.html">Report</a>
+      <a href="timetable.html">Timetable</a>
+      <a href="teachers.html">Teachers</a>
+      <a href="clubs.html">Clubs</a>
+    </nav>
+  </header>
+
+  <section class="club-section">
+    <h2 style="text-align:center; color:#ffc107;">🎭 Explore College Clubs</h2>
+
+    <div class="club-card">
+      <div class="emoji-float">🎬</div>
+      <h3>Drama Club</h3>
+      <p><strong>Meet:</strong> Every Friday, Room 208</p>
+      <p><strong>Head:</strong> Mr. Raj</p>
+      <p><strong>Updates:</strong> Annual play auditions on Sept 15</p>
+      <ul class="club-updates"></ul>
+    </div>
+
+    <div class="club-card">
+      <div class="emoji-float">🤖</div>
+      <h3>Robotics Club</h3>
+      <p><strong>Meet:</strong> Alternate Mondays, Lab 5</p>
+      <p><strong>Head:</strong> Ms. Arora</p>
+      <p><strong>Updates:</strong> Drone workshop coming soon</p>
+      <ul class="club-updates"></ul>
+    </div>
+
+    <div class="club-card">
+      <div class="emoji-float">🎨</div>
+      <h3>Design Club</h3>
+      <p><strong>Meet:</strong> Every Wednesday, Studio Room</p>
+      <p><strong>Head:</strong> Mr. Kunal</p>
+      <p><strong>Updates:</strong> Poster making contest – entries by Aug 20</p>
+      <ul class="club-updates"></ul>
+    </div>
+
+    <div class="updates-section">
+      <h3>📢 Real-Time Club Updates (CU Intranet)</h3>
+      <ul>
+        <li>🎯 Hackathon registration closes on Aug 10.</li>
+        <li>🧪 Tech Club launching AI Bootcamp – Apply by Aug 12.</li>
+        <li>🎶 Music Club jamming session on Aug 8 in Hall B.</li>
+        <li>🎨 Design Club added new Canva license for students.</li>
+        <li>🏆 Sports trials for badminton on Aug 9 at 4 PM.</li>
+      </ul>
+      <p style="color: #888; font-size: 0.9rem; margin-top: 1rem;">Updates powered by CU Intranet | Student-reported data</p>
+    </div>
+
+    <div class="updates-section">
+      <h3>📝 Report a New Club Update</h3>
+      <form id="clubUpdateForm" onsubmit="addUpdate(event)">
+        <label for="clubName">Club Name:</label><br>
+        <input type="text" id="clubName" name="clubName" required><br><br>
+
+        <label for="updateInfo">Update Info:</label><br>
+        <textarea id="updateInfo" name="updateInfo" rows="3" required></textarea><br><br>
+
+        <button type="submit" style="background:#ffc107; color:#000; padding:0.5rem 1rem; border:none; border-radius:5px; font-weight:bold;">Submit Update</button>
+      </form>
+    </div>
+  </section>
+
+  <footer style="text-align: center; color: #ccc;">
+    &copy; 2025 Smart College Assistant – Built by <strong>Aditya Thakur</strong> & <strong>Ankush</strong>.
+  </footer>
+
+  <script>
+    // floating particles
+    for (let i = 0; i < 20; i++) {
+      const particle = document.createElement('div');
+      particle.classList.add('particle');
+      const size = Math.random() * 8 + 2;
+      particle.style.width = `${size}px`;
+      particle.style.height = `${size}px`;
+      particle.style.left = `${Math.random() * 100}%`;
+      particle.style.top = `${Math.random() * 100}%`;
+      particle.style.animationDuration = `${Math.random() * 5 + 5}s`;
+      document.body.appendChild(particle);
+    }
+
+    // emoji picker by club name
+    function getClubEmoji(name) {
+      const club = name.toLowerCase();
+      if (club.includes('robotics')) return '🤖';
+      if (club.includes('drama')) return '🎬';
+      if (club.includes('design')) return '🎨';
+      if (club.includes('music')) return '🎶';
+      if (club.includes('tech')) return '🧪';
+      if (club.includes('sports')) return '🏆';
+      return '📌';
+    }
+
+    // store + render updates
+    function renderClubUpdates() {
+      const updates = JSON.parse(localStorage.getItem('clubUpdates')) || [];
+      const updateLists = document.querySelectorAll('.club-updates');
+
+      updateLists.forEach(list => list.innerHTML = '');
+
+      updates.forEach(({ name, info }) => {
+        const emoji = getClubEmoji(name);
+        const li = document.createElement('li');
+        li.textContent = `${emoji} ${name}: ${info}`;
+        updateLists.forEach(list => list.appendChild(li.cloneNode(true)));
+      });
+    }
+
+    function addUpdate(event) {
+      event.preventDefault();
+      const name = document.getElementById('clubName').value.trim();
+      const info = document.getElementById('updateInfo').value.trim();
+
+      const updates = JSON.parse(localStorage.getItem('clubUpdates')) || [];
+      updates.push({ name, info });
+      localStorage.setItem('clubUpdates', JSON.stringify(updates));
+
+      renderClubUpdates();
+      document.getElementById('clubUpdateForm').reset();
+    }
+
+    // initial render on page load
+    window.addEventListener('DOMContentLoaded', renderClubUpdates);
+  </script>
+</body>
+</html>
